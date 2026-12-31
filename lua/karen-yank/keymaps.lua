@@ -38,13 +38,13 @@ function M.set()
 		if disabled_keys[key] then goto continue end
 
 		if config.mappings.invert then
-			map({ "n", "v" }, config.mappings.karen .. key, actions.delete(key), { desc = desc })
+			map({ "n", "x" }, config.mappings.karen .. key, actions.delete(key), { desc = desc })
 			goto continue
 		end
 
-		map({ "n", "v" }, key, function() return actions.delete(key) end, { expr = true, desc = desc })
+		map({ "n", "x" }, key, function() return actions.delete(key) end, { expr = true, desc = desc })
 		map(
-			{ "n", "v" },
+			{ "n", "x" },
 			config.mappings.karen .. key,
 			function() return actions.cut(key) end,
 			{ expr = true, desc = desc .. " Into Register" }
@@ -61,13 +61,13 @@ function M.set()
 		if key == "P" then direction = "before" end
 
 		map(
-			"v",
+			"x",
 			key,
 			function() return actions.paste(direction, { black_hole = true }) end,
 			{ desc = desc .. " and Delete Selection", expr = true }
 		)
 		map(
-			"v",
+			"x",
 			config.mappings.karen .. key,
 			function() return actions.paste(direction, { black_hole = false }) end,
 			{ expr = true, desc = desc .. " and Yank Selection Into Register" }
@@ -87,7 +87,7 @@ function M.set()
 			kind = "trail"
 		end
 
-		map("", key, function() return actions.yank(kind) end, { expr = true, desc = desc })
+		map({ "n", "x", "o" }, key, function() return actions.yank(kind) end, { expr = true, desc = desc })
 
 		::continue::
 	end

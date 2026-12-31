@@ -108,19 +108,19 @@ actions.paste(direction, opts)
 
 -- Example mappings (equivalent to defaults)
 local map = vim.keymap.set
-map("", "d", function() return actions.delete("d") end, { expr = true })
-map("", "yd", function() return actions.cut("d") end, { expr = true })
-map("", "D", function() return actions.delete("D") end, { expr = true })
-map("", "yD", function() return actions.cut("D") end, { expr = true })
-map("", "c", function() return actions.delete("c") end, { expr = true })
-map("", "yc", function() return actions.cut("c") end, { expr = true })
+map({ "n", "x" }, "d", function() return actions.delete("d") end, { expr = true })
+map({ "n", "x" }, "yd", function() return actions.cut("d") end, { expr = true })
+map({ "n", "x" }, "D", function() return actions.delete("D") end, { expr = true })
+map({ "n", "x" }, "yD", function() return actions.cut("D") end, { expr = true })
+map({ "n", "x" }, "c", function() return actions.delete("c") end, { expr = true })
+map({ "n", "x" }, "yc", function() return actions.cut("c") end, { expr = true })
 -- ...
-map("", "y", function() return actions.yank("motion") end, { expr = true })
-map("", "yy", function() return actions.yank("line") end, { expr = true })
-map("", "Y", function() return actions.yank("trail") end, { expr = true })
+map({ "n", "x", "o" }, "y", function() return actions.yank("motion") end, { expr = true })
+map({ "n", "x", "o" }, "yy", function() return actions.yank("line") end, { expr = true })
+map({ "n", "x", "o" }, "Y", function() return actions.yank("trail") end, { expr = true })
 --
-map("v", "p", function() return actions.paste(direction, { black_hole = true }) end, { expr = true })
-map("v", "yp", function() return actions.paste(direction, { black_hole = false }) end, { expr = true })
+map("x", "p", function() return actions.paste(direction, { black_hole = true }) end, { expr = true })
+map("x", "yp", function() return actions.paste(direction, { black_hole = false }) end, { expr = true })
 ```
 
 </details>
